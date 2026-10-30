@@ -34,54 +34,6 @@
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="ill-proctology" viewBox="0 0 120 120">
-      <circle cx="66" cy="70" r="14" stroke="#E2A58C" stroke-dasharray="3 5"/>
-      <circle cx="66" cy="70" r="26" stroke="#E2A58C" stroke-opacity=".55" stroke-dasharray="3 7"/>
-      <path d="M22 26l38 38"/><path d="M18 30l8-8"/>
-      <circle cx="64" cy="68" r="4.5" fill="#F2C7B5" stroke="#1E5A4E"/>
-    </symbol>
-    <symbol id="ill-breast" viewBox="0 0 120 120">
-      <path d="M60 30c-11 0-17 8-17 18 0 11 8 21 17 31l-15 23" stroke="#1E5A4E"/>
-      <path d="M60 30c11 0 17 8 17 18 0 11-8 21-17 31l15 23" stroke="#C47F66"/>
-      <path d="M52 40c4-5 12-5 16 0" stroke="#E2A58C"/>
-    </symbol>
-    <symbol id="ill-laparoscopic" viewBox="0 0 120 120">
-      <circle cx="62" cy="64" r="34"/>
-      <path d="M16 18l28 28" stroke="#1E5A4E"/><path d="M104 24l-24 22" stroke="#1E5A4E" stroke-opacity=".6"/>
-      <circle cx="46" cy="48" r="3.5" fill="#F2C7B5" stroke="#1E5A4E"/><circle cx="78" cy="48" r="3.5" fill="#F2C7B5" stroke="#1E5A4E"/><circle cx="62" cy="86" r="3.5" fill="#F2C7B5" stroke="#1E5A4E"/>
-    </symbol>
-    <symbol id="ill-hernia" viewBox="0 0 120 120">
-      <path d="M14 46h92" stroke-opacity=".45"/>
-      <path d="M14 56h30c0 26 32 26 32 0h30"/>
-      <path d="M46 62h28M48 70h24M53 78h14M52 58v22M60 58v24M68 58v22" stroke="#E2A58C" stroke-width="1.4"/>
-    </symbol>
-    <symbol id="ill-gallbladder" viewBox="0 0 120 120">
-      <path d="M20 50c0-16 28-23 54-19 18 3 28 12 26 23-18 4-38 7-58 11-12 2-22-4-22-15z"/>
-      <path d="M58 63c-7 12-5 29 6 31s15-11 8-30" stroke="#1E5A4E"/>
-      <circle cx="63" cy="84" r="3.5" fill="#F2C7B5" stroke="#C47F66"/><circle cx="69" cy="77" r="2.5" fill="#F2C7B5" stroke="#C47F66"/>
-    </symbol>
-    <symbol id="ill-endoscopy" viewBox="0 0 120 120">
-      <path d="M34 12c0 26 20 24 20 44" stroke="#1E5A4E"/>
-      <path d="M54 54c-13 8-14 37 10 42 23 4 35-16 27-34-6-12-20-6-24 2"/>
-      <circle cx="54" cy="58" r="3.5" fill="#F2C7B5" stroke="#1E5A4E"/>
-    </symbol>
-    <symbol id="ill-endocrine" viewBox="0 0 120 120">
-      <path d="M60 22v80" stroke-opacity=".35" stroke-dasharray="4 5"/>
-      <path d="M58 56c-8-16-26-18-28 0-2 20 14 30 24 18" stroke="#1E5A4E"/>
-      <path d="M62 56c8-16 26-18 28 0 2 20-14 30-24 18" stroke="#1E5A4E"/>
-      <path d="M54 74h12" stroke="#C47F66"/>
-    </symbol>
-    <symbol id="ill-diabetic-foot" viewBox="0 0 120 120">
-      <path d="M40 18v52c0 14 6 22 20 24h30c8 0 8-10 0-12l-20-4c-8-2-10-8-10-16V18"/>
-      <path d="M78 46v14M71 53h14" stroke="#C47F66"/>
-    </symbol>
-    <symbol id="ill-varicose" viewBox="0 0 120 120">
-      <path d="M46 12c-2 28-4 58 0 96M76 12c2 28 4 58 0 96" stroke-opacity=".55"/>
-      <path d="M60 18c8 14-6 24 2 36s-6 22 2 36" stroke="#C47F66"/>
-      <path d="M62 54c6-2 8 4 4 8" stroke="#E2A58C"/>
-    </symbol>
-  </svg>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header" data-header>
@@ -234,7 +186,7 @@
             <details class="treat" id="t-proctology">
               <summary><span class="treat__name">Laser Proctology &amp; Colorectal Surgery<small>Piles, fissure and fistula: problems of the back passage</small></span><span class="plus" aria-hidden="true"></span></summary>
               <div class="treat__panel">
-                <div class="iris" aria-hidden="true"><span class="iris__lens"><svg class="ill" viewBox="0 0 120 120"><use href="#ill-proctology"/></svg></span></div>
+                <div class="iris"><span class="iris__lens"><picture><source type="image/webp" srcset="/images/treatments/proctology.webp"><img src="/images/treatments/proctology.jpg" width="640" height="640" alt="A doctor listening to a patient during a private consultation" loading="lazy"></picture></span></div>
                 <div class="treat__body">
                   <p class="treat__desc">Day-care laser treatment for piles, fissure, fistula and pilonidal sinus, with less pain and a quicker return to routine.</p>
                   <p class="treat__conds"><strong>Conditions treated:</strong> Piles · Fissure · Fistula · Pilonidal sinus · Perianal abscess · Rectal prolapse</p>
@@ -245,7 +197,7 @@
             <details class="treat" id="t-breast">
               <summary><span class="treat__name">Breast Surgery<small>Lumps, pain or changes in the breast</small></span><span class="plus" aria-hidden="true"></span></summary>
               <div class="treat__panel">
-                <div class="iris" aria-hidden="true"><span class="iris__lens"><svg class="ill" viewBox="0 0 120 120"><use href="#ill-breast"/></svg></span></div>
+                <div class="iris"><span class="iris__lens"><picture><source type="image/webp" srcset="/images/treatments/breast.webp"><img src="/images/treatments/breast.jpg" width="640" height="640" alt="A woman holding a pink breast-health ribbon" loading="lazy"></picture></span></div>
                 <div class="treat__body">
                   <p class="treat__desc">Assessment and surgery for breast lumps and breast disease, with a female surgeon from first examination to follow-up.</p>
                   <p class="treat__conds"><strong>Conditions treated:</strong> Breast lumps · Fibroadenoma · Breast abscess · Benign breast disease</p>
@@ -262,7 +214,7 @@
             <details class="treat" id="t-laparoscopic">
               <summary><span class="treat__name">Advanced Laparoscopic GI Surgery<small>Keyhole surgery for the stomach and bowel</small></span><span class="plus" aria-hidden="true"></span></summary>
               <div class="treat__panel">
-                <div class="iris" aria-hidden="true"><span class="iris__lens"><svg class="ill" viewBox="0 0 120 120"><use href="#ill-laparoscopic"/></svg></span></div>
+                <div class="iris"><span class="iris__lens"><picture><source type="image/webp" srcset="/images/treatments/laparoscopic.webp"><img src="/images/treatments/laparoscopic.jpg" width="640" height="640" alt="A surgeon operating in a modern theatre" loading="lazy"></picture></span></div>
                 <div class="treat__body">
                   <p class="treat__desc">Keyhole surgery for the stomach, bowel and abdominal wall through incisions of a few millimetres.</p>
                   <p class="treat__conds"><strong>Conditions treated:</strong> Appendix · Reflux and fundoplication · Bowel surgery · Abdominal wall repair</p>
@@ -273,7 +225,7 @@
             <details class="treat" id="t-hernia">
               <summary><span class="treat__name">Hernia Surgery<small>A bulge in the groin, navel or an old scar</small></span><span class="plus" aria-hidden="true"></span></summary>
               <div class="treat__panel">
-                <div class="iris" aria-hidden="true"><span class="iris__lens"><svg class="ill" viewBox="0 0 120 120"><use href="#ill-hernia"/></svg></span></div>
+                <div class="iris"><span class="iris__lens"><picture><source type="image/webp" srcset="/images/treatments/hernia.webp"><img src="/images/treatments/hernia.jpg" width="640" height="640" alt="A surgical team in the operating theatre" loading="lazy"></picture></span></div>
                 <div class="treat__body">
                   <p class="treat__desc">Laparoscopic mesh repair for inguinal, umbilical, incisional and ventral hernias.</p>
                   <p class="treat__conds"><strong>Conditions treated:</strong> Inguinal · Umbilical · Incisional · Ventral · Divarication of recti</p>
@@ -284,7 +236,7 @@
             <details class="treat" id="t-gallbladder">
               <summary><span class="treat__name">Gallbladder Surgery<small>Gallstones and gallbladder pain</small></span><span class="plus" aria-hidden="true"></span></summary>
               <div class="treat__panel">
-                <div class="iris" aria-hidden="true"><span class="iris__lens"><svg class="ill" viewBox="0 0 120 120"><use href="#ill-gallbladder"/></svg></span></div>
+                <div class="iris"><span class="iris__lens"><picture><source type="image/webp" srcset="/images/treatments/gallbladder.webp"><img src="/images/treatments/gallbladder.jpg" width="640" height="640" alt="An ultrasound scanner used to check the gallbladder" loading="lazy"></picture></span></div>
                 <div class="treat__body">
                   <p class="treat__desc">Laparoscopic removal of the gallbladder for gallstones and inflammation, usually with a short stay.</p>
                   <p class="treat__conds"><strong>Conditions treated:</strong> Gallstones · Cholecystitis · Gallbladder polyps</p>
@@ -295,7 +247,7 @@
             <details class="treat" id="t-endoscopy">
               <summary><span class="treat__name">Diagnostic Endoscopy<small>A camera test of the food pipe and stomach</small></span><span class="plus" aria-hidden="true"></span></summary>
               <div class="treat__panel">
-                <div class="iris" aria-hidden="true"><span class="iris__lens"><svg class="ill" viewBox="0 0 120 120"><use href="#ill-endoscopy"/></svg></span></div>
+                <div class="iris"><span class="iris__lens"><picture><source type="image/webp" srcset="/images/treatments/endoscopy.webp"><img src="/images/treatments/endoscopy.jpg" width="640" height="640" alt="An endoscope beside its viewing monitor" loading="lazy"></picture></span></div>
                 <div class="treat__body">
                   <p class="treat__desc">A thin camera examines the upper digestive tract to find the cause of symptoms such as pain, acidity or bleeding.</p>
                   <p class="treat__conds"><strong>Conditions treated:</strong> Upper GI endoscopy · Biopsy</p>
@@ -312,7 +264,7 @@
             <details class="treat" id="t-endocrine">
               <summary><span class="treat__name">Endocrine Surgery<small>Thyroid and parathyroid glands</small></span><span class="plus" aria-hidden="true"></span></summary>
               <div class="treat__panel">
-                <div class="iris" aria-hidden="true"><span class="iris__lens"><svg class="ill" viewBox="0 0 120 120"><use href="#ill-endocrine"/></svg></span></div>
+                <div class="iris" aria-hidden="true"><span class="iris__lens iris__lens--placeholder">[Thyroid image]</span></div>
                 <div class="treat__body">
                   <p class="treat__desc">Surgical care for thyroid and parathyroid conditions.</p>
                   <p class="treat__conds"><strong>Conditions treated:</strong> Thyroid nodules · Goitre · Parathyroid conditions</p>
@@ -323,7 +275,7 @@
             <details class="treat" id="t-diabetic-foot">
               <summary><span class="treat__name">Diabetic Foot &amp; Advanced Wound Care<small>Foot ulcers and slow-healing wounds</small></span><span class="plus" aria-hidden="true"></span></summary>
               <div class="treat__panel">
-                <div class="iris" aria-hidden="true"><span class="iris__lens"><svg class="ill" viewBox="0 0 120 120"><use href="#ill-diabetic-foot"/></svg></span></div>
+                <div class="iris"><span class="iris__lens"><picture><source type="image/webp" srcset="/images/treatments/diabetic-foot.webp"><img src="/images/treatments/diabetic-foot.jpg" width="640" height="640" alt="Close-up of a foot" loading="lazy"></picture></span></div>
                 <div class="treat__body">
                   <p class="treat__desc">Treating ulcers and foot infections early, to heal the wound and protect the limb.</p>
                   <p class="treat__conds"><strong>Conditions treated:</strong> Diabetic ulcers · Foot infections · Chronic wounds</p>
@@ -334,7 +286,7 @@
             <details class="treat" id="t-varicose">
               <summary><span class="treat__name">Varicose Vein Treatment &amp; Surgery<small>Swollen, aching or visible leg veins</small></span><span class="plus" aria-hidden="true"></span></summary>
               <div class="treat__panel">
-                <div class="iris" aria-hidden="true"><span class="iris__lens"><svg class="ill" viewBox="0 0 120 120"><use href="#ill-varicose"/></svg></span></div>
+                <div class="iris"><span class="iris__lens"><picture><source type="image/webp" srcset="/images/treatments/varicose.webp"><img src="/images/treatments/varicose.jpg" width="640" height="640" alt="A woman holding her knee and lower leg" loading="lazy"></picture></span></div>
                 <div class="treat__body">
                   <p class="treat__desc">Laser and surgical options for painful, swollen or visible varicose veins.</p>
                   <p class="treat__conds"><strong>Conditions treated:</strong> Varicose veins · Venous leg ulcers</p>
@@ -563,17 +515,17 @@
         </div>
         <div class="cards-3">
           <a class="post" href="/journal/piles-fissure-fistula/" data-reveal>
-            <span class="post__image post__image--sage"><svg class="ill ill--post" viewBox="0 0 120 120" aria-hidden="true"><use href="#ill-proctology"/></svg><span class="post__tag">Laser proctology</span></span>
+            <span class="post__image post__image--sage"><picture><source type="image/webp" srcset="/images/journal/piles-fissure-fistula.webp"><img class="post__photo" src="/images/journal/piles-fissure-fistula.jpg" width="960" height="720" alt="A doctor talking with a patient in her office" loading="lazy"></picture><span class="post__tag">Laser proctology</span></span>
             <span class="post__meta">Sample topic · 5 min read</span>
             <span class="post__title">Piles, fissure or fistula? How to tell them apart</span>
           </a>
           <a class="post" href="/journal/does-every-hernia-need-surgery/" data-reveal>
-            <span class="post__image post__image--blush"><svg class="ill ill--post" viewBox="0 0 120 120" aria-hidden="true"><use href="#ill-hernia"/></svg><span class="post__tag">Hernia surgery</span></span>
+            <span class="post__image post__image--blush"><picture><source type="image/webp" srcset="/images/journal/hernia.webp"><img class="post__photo" src="/images/journal/hernia.jpg" width="960" height="720" alt="Surgeons at work under theatre lights" loading="lazy"></picture><span class="post__tag">Hernia surgery</span></span>
             <span class="post__meta">Sample topic · 4 min read</span>
             <span class="post__title">Does every hernia need surgery?</span>
           </a>
           <a class="post" href="/journal/gallstones-when-to-operate/" data-reveal>
-            <span class="post__image post__image--mist"><svg class="ill ill--post" viewBox="0 0 120 120" aria-hidden="true"><use href="#ill-gallbladder"/></svg><span class="post__tag">Gallbladder surgery</span></span>
+            <span class="post__image post__image--mist"><picture><source type="image/webp" srcset="/images/journal/gallstones.webp"><img class="post__photo" src="/images/journal/gallstones.jpg" width="960" height="720" alt="A doctor showing a patient a scan on a tablet" loading="lazy"></picture><span class="post__tag">Gallbladder surgery</span></span>
             <span class="post__meta">Sample topic · 6 min read</span>
             <span class="post__title">Gallstones: when to wait, and when to operate</span>
           </a>

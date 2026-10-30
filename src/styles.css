@@ -268,18 +268,18 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
   clip-path: circle(50% at 50% 50%);
 }
 .iris__lens {
-  width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
   background: radial-gradient(circle at 50% 45%, #F4F7F2 0%, #DCE4DB 62%, #A9B9B1 100%);
 }
-
-/* Line illustrations: one stroke weight, ink with blush and stitch accents */
-.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.ill { width: 72%; height: 72%; color: var(--ink); stroke-width: 2.4; }
-.ill--post {
-  position: absolute; inset: 0; margin: auto; width: 46%; height: auto; aspect-ratio: 1;
-  transition: transform .8s var(--ease-out);
+.iris__lens picture { display: contents; }
+.iris__lens img { width: 100%; height: 100%; object-fit: cover; }
+.iris__lens::after { /* same optical falloff as the hero scope */
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 50% 46%, transparent 60%, rgba(19, 48, 43, .3) 100%);
 }
-.post:hover .ill--post { transform: scale(1.06) rotate(-2deg); }
+.iris__lens--placeholder { padding: 16px; text-align: center; font-size: .8125rem; color: var(--ink-2); }
+.iris__lens--placeholder::after { display: none; }
 .treat__body { flex: 1 1 320px; min-width: 0; }
 .treat__desc { font-size: 1.125rem; max-width: 58ch; margin-bottom: 18px; }
 .treat__conds { color: var(--ink-2); margin-bottom: 22px; }
@@ -373,6 +373,9 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
   transition: transform .6s var(--ease-out);
 }
 .post:hover .post__image { transform: scale(.985); }
+.post__image picture { display: contents; }
+.post__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease-out); }
+.post:hover .post__photo { transform: scale(1.05); }
 .post__image--sage { background: #DCE3DA; }
 .post__image--blush { background: #EBD9CF; }
 .post__image--mist { background: #D3DCD5; }
