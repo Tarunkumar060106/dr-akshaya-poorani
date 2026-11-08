@@ -291,16 +291,18 @@ if (reduceMotion) {
   const firstCard = panels.get(currentTab);
   gsap.from(firstCard.querySelector('.treat-card__media'), { clipPath: 'inset(0 0 0 100%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: firstCard, start: 'top 80%', once: true } });
 
-  // Side leaves sway in as their section arrives and drift a little slower than the page.
+  // Side leaves fade in as their section arrives, then sway and drift with the scroll.
+  // Each property has exactly one owner (opacity: entrance, transform: scroll) so tweens never fight.
   document.querySelectorAll('[data-leaf]').forEach((leaf, i) => {
     const dir = leaf.className.includes('right') ? 1 : -1;
-    gsap.fromTo(leaf, { x: 60 * dir, rotation: 14 * dir, autoAlpha: 0 }, {
-      x: 0, rotation: 0, autoAlpha: 1, duration: 1.8, ease: EASE,
-      scrollTrigger: { trigger: leaf.closest('section'), start: 'top 80%', once: true },
+    const section = leaf.closest('section');
+    gsap.fromTo(leaf, { autoAlpha: 0 }, {
+      autoAlpha: 1, duration: 1.6, ease: 'power2.out',
+      scrollTrigger: { trigger: section, start: 'top 85%', once: true },
     });
-    gsap.to(leaf, {
-      yPercent: i % 2 ? -18 : 18, rotation: `+=${6 * dir}`, ease: 'none',
-      scrollTrigger: { trigger: leaf.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true },
+    gsap.fromTo(leaf, { yPercent: i % 2 ? 12 : -12, xPercent: 6 * dir, rotation: -4 * dir }, {
+      yPercent: i % 2 ? -12 : 12, xPercent: 0, rotation: 4 * dir, ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
     });
   });
 

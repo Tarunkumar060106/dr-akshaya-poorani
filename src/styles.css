@@ -207,8 +207,9 @@ main { overflow-x: clip; }
 .has-leaves { position: relative; isolation: isolate; }
 .has-leaves > .wrap { position: relative; z-index: 1; }
 /* The wrapper moves (GSAP); the image holds the resting angle, so the two never fight. */
-.leaf { position: absolute; z-index: 0; display: block; pointer-events: none; user-select: none; will-change: transform; }
-.leaf__img { width: 100%; height: auto; filter: drop-shadow(0 24px 30px rgba(19, 48, 43, .12)); }
+/* No filter on moving leaves: a live drop-shadow re-rasterises every frame and flickers. */
+.leaf { position: absolute; z-index: 0; display: block; pointer-events: none; user-select: none; will-change: transform, opacity; backface-visibility: hidden; }
+.leaf__img { width: 100%; height: auto; }
 .leaf--left-a { width: clamp(220px, 22vw, 360px); left: clamp(-170px, -9vw, -90px); top: 8%; }
 .leaf--left-a .leaf__img { transform: rotate(28deg); }
 .leaf--right-a { width: clamp(200px, 19vw, 300px); right: 0; top: -40px; }
