@@ -106,6 +106,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 [data-magnetic] { will-change: transform; }
 
 .text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1rem; text-decoration: underline; }
+.text-link svg { width: 14px; height: 14px; flex: none; transition: transform .4s var(--ease-out); }
+.text-link--arrow { text-decoration: none; }
+.text-link--arrow:hover { text-decoration: underline; }
 .icon-btn {
   width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent;
   display: inline-flex; align-items: center; justify-content: center;
@@ -157,14 +160,16 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; }
+/* A softly blurred, sunlit consulting room: she reads as standing in her own practice. */
 .hero__backdrop {
-  position: absolute; top: 0; right: 0; bottom: 130px; width: 56%; overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+  position: absolute; top: 0; right: 0; bottom: 130px; width: 60%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%); mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
 }
-.hero__backdrop img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 60% 35%; }
+.hero__portrait { filter: drop-shadow(0 30px 40px rgba(19, 48, 43, .18)); }
+.hero__backdrop img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 40% 50%; }
 .hero__backdrop::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(238, 241, 236, .3) 0%, rgba(238, 241, 236, 0) 28%, rgba(238, 241, 236, 0) 72%, var(--ground) 100%);
+  background: linear-gradient(180deg, rgba(238, 241, 236, .15) 0%, rgba(238, 241, 236, 0) 40%, rgba(238, 241, 236, 0) 70%, var(--ground) 100%);
 }
 .hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; padding-top: clamp(40px, 5vw, 72px); }
 .hero__copy { padding-bottom: clamp(40px, 6vw, 88px); }
@@ -179,7 +184,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .features a:hover .features__icon { background: var(--forest); color: var(--on-dark); border-color: var(--forest); }
 .features__icon svg { width: 20px; height: 20px; stroke-width: 1.6; }
 .hero__figure { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 620px; }
-.hero__portrait { position: relative; width: auto; height: min(640px, 72vh); max-width: 100%; object-fit: contain; filter: drop-shadow(0 34px 40px rgba(19, 48, 43, .22)); will-change: transform; }
+/* The photo is cropped at her waist: fade the last stretch so the cut never reads as a hard line. */
+.hero__portrait {
+  position: relative; z-index: 0; width: auto; height: min(640px, 72vh); max-width: 100%; object-fit: contain; will-change: transform;
+  -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+}
+.stats { z-index: 1; }
 .name-card {
   position: absolute; left: 0; bottom: 64px; background: var(--card); border-radius: 18px; padding: 16px 20px;
   box-shadow: 0 18px 40px -20px rgba(19, 48, 43, .35); max-width: 270px; font-size: .875rem; color: var(--ink-2);
@@ -324,13 +334,37 @@ main { overflow-x: clip; }
 .mini-stats dt { margin-top: 6px; font-size: .875rem; color: var(--muted); }
 .meet__quote { margin-top: 28px; font-family: var(--font-serif); font-style: italic; font-size: 1.3125rem; color: var(--accent); max-width: 36ch; }
 
+.meet__research { margin-top: 12px; }
+.treat-card__research { font-size: .875rem; color: var(--ink-2); }
+.treat-card__research strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Published research ---------- */
+.pubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pub {
+  background: var(--card); border: 1px solid rgba(19, 48, 43, .08); border-radius: var(--radius); padding: 28px;
+  display: flex; flex-direction: column; gap: 10px; scroll-margin-top: calc(var(--header-h) + 24px);
+  transition: box-shadow .5s var(--ease-out), transform .5s var(--ease-out), border-color .5s var(--ease-out);
+}
+.pub:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.pub:target { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(30, 90, 78, .12); }
+.pub__meta { display: flex; gap: 12px; align-items: center; font-size: .8125rem; color: var(--muted); }
+.pub__tag { background: var(--sage); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+.pub__title { font-family: var(--font-serif); font-weight: 400; font-size: 1.3125rem; line-height: 1.3; letter-spacing: -0.005em; text-wrap: pretty; }
+.pub__authors { font-size: .875rem; color: var(--ink-2); }
+.pub__authors strong { color: var(--ink); font-weight: 600; }
+.pub__journal { font-size: .875rem; color: var(--muted); }
+.pub__link { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .9375rem; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; align-self: flex-start; }
+.pub__link svg { width: 14px; height: 14px; transition: transform .4s var(--ease-out); }
+.pub__link:hover svg { transform: translate(2px, -2px); }
+.pub__link--muted { color: var(--muted); text-decoration: none; }
+
 /* ---------- Voices ---------- */
 .voices {
   position: relative; background: var(--forest); color: var(--on-dark); border-radius: var(--radius-lg); padding: clamp(32px, 4.4vw, 60px);
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px 32px; align-items: end; overflow: hidden;
 }
 .voices__mark { font-family: var(--font-serif); font-size: 5.5rem; line-height: .7; color: var(--blush); align-self: start; }
-.voices__slides { display: grid; }
+.voices__slides { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .voice blockquote { font-family: var(--font-serif); font-weight: 300; font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); line-height: 1.35; max-width: 40ch; }
 .voice figcaption { margin-top: 18px; font-size: .9375rem; color: var(--on-dark-2); }
 .voice figcaption span { color: var(--blush); }
@@ -415,39 +449,41 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
   .site-nav { gap: 20px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(3) { border-left: 0; }
-  .hospitals { grid-template-columns: 1fr; }
+  .hospitals { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 900px) {
   :root { --header-h: 73px; }
-  .split, .split--5-7 { grid-template-columns: 1fr; }
-  .hero__inner { grid-template-columns: 1fr; gap: 0; }
+  .split, .split--5-7 { grid-template-columns: minmax(0, 1fr); }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hero__copy { padding-bottom: 28px; }
   .hero__backdrop { top: auto; left: 0; width: 100%; height: 520px; bottom: 120px; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%); mask-image: linear-gradient(180deg, transparent 0%, #000 24%); }
   .hero__figure { min-height: 0; }
   .hero__portrait { height: 460px; }
   .name-card { left: 0; right: 0; margin-inline: auto; bottom: 16px; max-width: 320px; text-align: center; }
-  .stats { margin-top: 16px; }
-  .journey__steps { grid-template-columns: 1fr; gap: 0; padding-left: 72px; margin-top: 32px; }
+  .stats { margin-top: -28px; } /* overlap the portrait's cropped waist */
+  .journey__steps { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 72px; margin-top: 32px; }
   .journey__line { left: 27px; right: auto; top: 8px; bottom: 40px; width: 1.5px; height: auto; }
   .journey__progress { transform-origin: top; }
   .journey__step { padding-bottom: 28px; }
   .journey__icon { position: absolute; left: -72px; top: 0; width: 54px; height: 54px; }
-  .tgroups { grid-template-columns: 1fr; }
+  .tgroups { grid-template-columns: minmax(0, 1fr); }
   .tgroup__media { height: 130px; }
   .sage-panel { grid-template-columns: minmax(0, 1fr); padding: 14px; border-radius: 28px; }
   .sage-panel__copy .pill, .why__cta .pill { white-space: normal; text-align: center; max-width: 100%; }
   .why__grid, .tgroups { grid-template-columns: minmax(0, 1fr); }
   .sage-panel__media { min-height: 240px; }
-  .why { grid-template-columns: 1fr; }
+  .why { grid-template-columns: minmax(0, 1fr); }
   .why__feature { min-height: 0; }
-  .why__grid { grid-template-columns: 1fr; }
-  .treat-card { grid-template-columns: 1fr; }
+  .why__grid { grid-template-columns: minmax(0, 1fr); }
+  .treat-card { grid-template-columns: minmax(0, 1fr); }
   .treat-card__media { order: -1; min-height: 220px; }
   .media--square { max-width: none; }
-  .voices { grid-template-columns: 1fr; }
+  .voices { grid-template-columns: minmax(0, 1fr); }
   .voices__mark { font-size: 4rem; }
-  .posts { grid-template-columns: 1fr; }
+  .posts { grid-template-columns: minmax(0, 1fr); }
+  .pubs { grid-template-columns: minmax(0, 1fr); }
+  .pub { padding: 22px; }
 }
 
 @media (max-width: 760px) {
@@ -465,7 +501,7 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
   .brand { font-size: 1.1875rem; }
   .hero__cta .pill { flex: 1; }
   .features { gap: 8px 18px; }
-  .stat { padding: 14px; grid-template-columns: 1fr; }
+  .stat { padding: 14px; grid-template-columns: minmax(0, 1fr); }
   .stat__icon { display: none; }
   .stat + .stat { border-left: 0; }
   .hospital { flex-wrap: wrap; }
@@ -481,6 +517,94 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
   .action-bar svg { width: 16px; height: 16px; }
   .action-bar .action-bar__primary { flex: 1.3; background: var(--blush); color: var(--ink); font-weight: 600; }
   html { scroll-padding-bottom: 90px; }
+}
+
+/* ---------- Tamil: taller script and longer words need more leading and smaller display sizes ---------- */
+html[lang="ta"] body { line-height: 1.8; }
+html[lang="ta"] .hero__title { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem); line-height: 1.3; letter-spacing: 0; }
+html[lang="ta"] .name-card { max-width: 320px; }
+@media (max-width: 760px) {
+  html[lang="ta"] .hero__title { font-size: 1.75rem; }
+  html[lang="ta"] .h2, html[lang="ta"] .journey__title { font-size: 1.5rem; }
+  html[lang="ta"] .tag { font-size: .8125rem; }
+  html[lang="ta"] .brand { font-size: 1.0625rem; }
+}
+html[lang="ta"] .h2,
+html[lang="ta"] .journey__title { font-size: clamp(1.625rem, 1.15rem + 1.5vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+html[lang="ta"] .h2--narrow, html[lang="ta"] .why__feature .h2 { max-width: 20ch; }
+html[lang="ta"] .treat-card h3, html[lang="ta"] .tgroup__head h3, html[lang="ta"] .why-card h3,
+html[lang="ta"] .name-card__name, html[lang="ta"] .brand { line-height: 1.4; letter-spacing: 0; }
+html[lang="ta"] .treat-card h3 { font-size: clamp(1.375rem, 1.1rem + .7vw, 1.75rem); }
+html[lang="ta"] .why-card h3, html[lang="ta"] .tgroup__head h3 { font-size: 1.25rem; }
+html[lang="ta"] .hero__sub, html[lang="ta"] .lede { line-height: 1.8; }
+html[lang="ta"] .site-nav { gap: 22px; font-size: .875rem; }
+html[lang="ta"] .pill { white-space: normal; text-align: center; line-height: 1.35; padding-block: 8px; }
+html[lang="ta"] .brand { font-size: 1.1875rem; }
+html[lang="ta"] .curtain__name { font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem); }
+
+/* ---------- Phones: tighter rhythm, swipeable rows instead of tall stacks ---------- */
+@media (max-width: 760px) {
+  :root { --section: 52px; --radius: 18px; --radius-lg: 22px; }
+  .section-head { margin-bottom: 24px; gap: 12px; }
+  .h2 + .lede, .chips + .lede { margin-top: 14px; }
+  .hero__inner { padding-top: 28px; }
+  .hero__copy { padding-bottom: 16px; }
+  .hero__sub { margin-top: 18px; font-size: 1.0625rem; }
+  .hero__cta { margin-top: 22px; }
+  .features { margin-top: 24px; }
+  .hero__portrait { height: 400px; }
+  .hero__backdrop { height: 440px; }
+
+  .sage-panel__copy { padding: 16px 8px 8px; }
+  .sage-panel__copy .pill { margin-top: 20px; }
+  .sage-panel__media { min-height: 200px; }
+  .why__feature { padding: 26px; gap: 20px; }
+  .why__leaf { width: 200px; right: -70px; bottom: -60px; }
+  .why-card { padding: 22px; }
+  .why-card__icon { margin-bottom: 2px; }
+
+  .journey { padding: 26px 22px; }
+  .journey__steps { margin-top: 24px; }
+  .journey__step { padding-bottom: 20px; }
+
+  .treat { margin-top: 24px; gap: 16px; }
+  .tgroups { gap: 12px; }
+  .tgroup__media { display: none; }
+  .tgroup__head { padding: 18px 20px 6px; }
+  .tgroup__head h3 { font-size: 1.375rem; }
+  .tgroup__list { padding: 0 10px 10px; }
+  .tgroup__list button { min-height: 44px; }
+  .treat-card__media { min-height: 180px; }
+  .treat-card__body { padding: 22px; gap: 12px; }
+
+  .media--square { aspect-ratio: 4 / 3; }
+  .media--square img { object-position: 50% 25%; }
+  .creds, .mini-stats { margin-top: 18px; }
+  .mini-stats { gap: 24px; }
+  .mini-stats dd { font-size: 1.75rem; }
+  .meet__quote { margin-top: 20px; font-size: 1.1875rem; }
+
+  /* Swipeable rows: the next card peeks in so it reads as scrollable */
+  .why__grid, .pubs, .posts {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 16px; scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .why__grid::-webkit-scrollbar, .pubs::-webkit-scrollbar, .posts::-webkit-scrollbar { display: none; }
+  .why__grid > *, .pubs > *, .posts > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .why { gap: 12px; }
+  .pub { padding: 20px; }
+  .pub__title { font-size: 1.125rem; }
+
+  .voices { padding: 26px 22px; gap: 16px; }
+  .voices__mark { font-size: 3.25rem; }
+  .qa summary { padding-block: 14px; font-size: 1rem; }
+
+  .hospitals { gap: 10px; }
+  .hospital { padding: 16px; gap: 10px; }
+  .hospital__thumb { display: none; }
+  .team-strip { padding: 18px; }
+  .site-footer__top { padding-block: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

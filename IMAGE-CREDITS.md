@@ -16,7 +16,7 @@ Treatment and journal photos are from [Unsplash](https://unsplash.com) under the
 | treatments/varicose | https://images.unsplash.com/photo-1778826393424-2e063bf5fd64 |
 | journal/piles-fissure-fistula | https://images.unsplash.com/photo-1758691461935-202e2ef6b69f |
 | journal/hernia | https://images.unsplash.com/photo-1579154491915-611e891d3a5b |
-| hero-plants | https://images.unsplash.com/photo-1604866830513-d54766457f45 |
+| hero-clinic (softly blurred locally) | https://images.unsplash.com/photo-1774853107769-c80031c15220 |
 | leaf-1 (cut out locally) | https://images.unsplash.com/photo-1617173944883-6ffbd35d584d |
 | leaf-2 (cut out locally) | https://images.unsplash.com/photo-1525498128493-380d1990a112 |
 | care-space | https://images.unsplash.com/photo-1790877740630-8f616015d58e |

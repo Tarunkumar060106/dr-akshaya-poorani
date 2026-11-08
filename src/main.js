@@ -62,14 +62,10 @@ const menuBtn = document.querySelector('[data-menu-toggle]');
 function setMenu(open) {
   nav.classList.toggle('is-open', open);
   menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menuBtn.setAttribute('aria-label', open ? menuBtn.dataset.labelClose : menuBtn.dataset.labelOpen);
 }
 menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-
-/* ---------- Tamil toggle (translation pending) ---------- */
-const langNote = document.querySelector('[data-lang-note]');
-document.querySelector('[data-lang-toggle]').addEventListener('click', () => { langNote.hidden = !langNote.hidden; });
 
 /* ---------- Treatments: grouped cards open a detail card below ---------- */
 const tabs = [...document.querySelectorAll('[data-tab]')];
@@ -243,9 +239,10 @@ if (reduceMotion) {
     .to(stats, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.08, onStart: runCounters }, '<0.1');
   intro.play();
 
-  // Hero depth on scroll: plants drift slower than the page, the portrait lifts.
+  // Hero depth on scroll: plants drift slower than the page, and the portrait sinks a little so
+  // its cropped waistline tucks behind the stats strip (lifting it would expose the cut).
   gsap.to('[data-hero-backdrop] img', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('[data-hero-portrait]', { y: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('[data-hero-portrait]', { y: 50, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero__copy', { y: -40, autoAlpha: 0.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // Section headlines rise word by word.

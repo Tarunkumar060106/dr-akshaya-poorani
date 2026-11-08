@@ -14,6 +14,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://dr-akshaya-poorani.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://dr-akshaya-poorani.vercel.app/">
+  <link rel="alternate" hreflang="ta" href="https://dr-akshaya-poorani.vercel.app/ta/">
+  <link rel="alternate" hreflang="x-default" href="https://dr-akshaya-poorani.vercel.app/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,18 +59,17 @@
         <a href="#treatments">Treatments</a>
         <a href="#journey">Patient journey</a>
         <a href="#about">About</a>
-        <a href="#journal">Journal</a>
+        <a href="#research">Research</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="site-header__actions">
-        <button class="pill pill--ghost lang-toggle" type="button" lang="ta" aria-describedby="lang-note" data-lang-toggle>தமிழ்</button>
+        <a class="pill pill--ghost lang-toggle" href="/ta/" hreflang="ta" lang="ta" data-lang-switch>தமிழ்</a>
         <a class="pill pill--ink hide-sm" href="#book" data-magnetic>Book appointment<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
-    <p class="lang-note" id="lang-note" role="status" lang="ta" data-lang-note hidden>தமிழ் பதிப்பு விரைவில் வருகிறது. <span lang="en">(Tamil version coming soon.)</span></p>
   </header>
 
   <main id="main">
@@ -75,8 +78,8 @@
     <section class="hero" id="top">
       <div class="hero__backdrop" aria-hidden="true" data-hero-backdrop>
         <picture>
-          <source type="image/webp" srcset="/images/hero-plants.webp">
-          <img src="/images/hero-plants.jpg" alt="" width="900" height="1040" fetchpriority="high">
+          <source type="image/webp" srcset="/images/hero-clinic.webp">
+          <img src="/images/hero-clinic.jpg" alt="" width="1400" height="1300" fetchpriority="high">
         </picture>
       </div>
 
@@ -236,7 +239,8 @@
                 <p class="treat-card__desc">Day-care laser treatment for piles, fissure, fistula and pilonidal sinus, with less pain and a quicker return to routine.</p>
                 <ul class="dots"><li>Day care, often home the same day</li><li>Less pain than open surgery</li><li>Quicker return to routine</li></ul>
                 <p class="treat-card__conds"><strong>Conditions:</strong> Piles · Fissure · Fistula · Pilonidal sinus · Perianal abscess · Rectal prolapse</p>
-                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a><a class="pill pill--ghost" href="/journal/piles-fissure-fistula/">Learn more<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <p class="treat-card__research"><strong>Her research:</strong> <a href="#pub-haemorrhoidectomy">Diathermy vs LigaSure haemorrhoidectomy</a></p>
+                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a></div>
               </div>
               <figure class="treat-card__media"><picture><source type="image/webp" srcset="/images/treatments/proctology.webp"><img src="/images/treatments/proctology.jpg" width="640" height="640" alt="A doctor listening to a patient during a private consultation" loading="lazy"></picture></figure>
             </article>
@@ -247,7 +251,8 @@
                 <p class="treat-card__desc">Assessment and surgery for breast lumps and breast disease, with a female surgeon from first examination to follow-up.</p>
                 <ul class="dots"><li>Examined by a woman surgeon</li><li>A clear diagnosis first</li><li>Follow-up through recovery</li></ul>
                 <p class="treat-card__conds"><strong>Conditions:</strong> Breast lumps · Fibroadenoma · Breast abscess · Benign breast disease</p>
-                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a><a class="pill pill--ghost" href="/journal/">Learn more<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <p class="treat-card__research"><strong>Her research:</strong> <a href="#pub-fnac">FNAC and age in benign breast lesions</a> · <a href="#pub-tnbc">Triple negative breast cancer</a></p>
+                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a></div>
               </div>
               <figure class="treat-card__media"><picture><source type="image/webp" srcset="/images/treatments/breast.webp"><img src="/images/treatments/breast.jpg" width="640" height="640" alt="A woman holding a pink breast-health ribbon" loading="lazy"></picture></figure>
             </article>
@@ -258,7 +263,7 @@
                 <p class="treat-card__desc">Keyhole surgery for the stomach, bowel and abdominal wall through incisions of a few millimetres.</p>
                 <ul class="dots"><li>Minimal scarring</li><li>Shorter hospital stay</li><li>Faster return to routine</li></ul>
                 <p class="treat-card__conds"><strong>Conditions:</strong> Appendix · Reflux and fundoplication · Bowel surgery · Abdominal wall repair</p>
-                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a><a class="pill pill--ghost" href="/journal/">Learn more<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a></div>
               </div>
               <figure class="treat-card__media"><picture><source type="image/webp" srcset="/images/treatments/laparoscopic.webp"><img src="/images/treatments/laparoscopic.jpg" width="640" height="640" alt="A surgeon operating in a modern theatre" loading="lazy"></picture></figure>
             </article>
@@ -269,7 +274,8 @@
                 <p class="treat-card__desc">Laparoscopic mesh repair for inguinal, umbilical, incisional and ventral hernias.</p>
                 <ul class="dots"><li>Keyhole mesh repair</li><li>Less pain after surgery</li><li>Back to activity sooner</li></ul>
                 <p class="treat-card__conds"><strong>Conditions:</strong> Inguinal · Umbilical · Incisional · Ventral · Divarication of recti</p>
-                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a><a class="pill pill--ghost" href="/journal/does-every-hernia-need-surgery/">Learn more<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <p class="treat-card__research"><strong>Her research:</strong> <a href="#pub-peritoneal">Peritoneal closure in laparoscopic hernia repair</a> · <a href="#pub-etep">eTEP repair for ventral hernias</a></p>
+                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a></div>
               </div>
               <figure class="treat-card__media"><picture><source type="image/webp" srcset="/images/treatments/hernia.webp"><img src="/images/treatments/hernia.jpg" width="640" height="640" alt="A surgical team in the operating theatre" loading="lazy"></picture></figure>
             </article>
@@ -280,7 +286,7 @@
                 <p class="treat-card__desc">Laparoscopic removal of the gallbladder for gallstones and inflammation, usually with a short stay.</p>
                 <ul class="dots"><li>Keyhole removal</li><li>Usually a short stay</li><li>Smaller scars</li></ul>
                 <p class="treat-card__conds"><strong>Conditions:</strong> Gallstones · Cholecystitis · Gallbladder polyps</p>
-                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a><a class="pill pill--ghost" href="/journal/gallstones-when-to-operate/">Learn more<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a></div>
               </div>
               <figure class="treat-card__media"><picture><source type="image/webp" srcset="/images/treatments/gallbladder.webp"><img src="/images/treatments/gallbladder.jpg" width="640" height="640" alt="An ultrasound scanner used to check the gallbladder" loading="lazy"></picture></figure>
             </article>
@@ -291,7 +297,8 @@
                 <p class="treat-card__desc">A thin camera examines the upper digestive tract to find the cause of symptoms such as pain, acidity or bleeding.</p>
                 <ul class="dots"><li>No incision</li><li>Finds the cause of symptoms</li><li>Biopsy in the same visit if needed</li></ul>
                 <p class="treat-card__conds"><strong>Conditions:</strong> Upper GI endoscopy · Biopsy</p>
-                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a><a class="pill pill--ghost" href="/journal/">Learn more<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <p class="treat-card__research"><strong>Her research:</strong> <a href="#pub-bile-reflux">Bile reflux gastritis</a></p>
+                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a></div>
               </div>
               <figure class="treat-card__media"><picture><source type="image/webp" srcset="/images/treatments/endoscopy.webp"><img src="/images/treatments/endoscopy.jpg" width="640" height="640" alt="An endoscope beside its viewing monitor" loading="lazy"></picture></figure>
             </article>
@@ -302,7 +309,7 @@
                 <p class="treat-card__desc">Surgical care for thyroid and parathyroid conditions.</p>
                 <ul class="dots"><li>Thorough evaluation first</li><li>Careful, precise surgery</li><li>Long-term follow-up</li></ul>
                 <p class="treat-card__conds"><strong>Conditions:</strong> Thyroid nodules · Goitre · Parathyroid conditions</p>
-                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a><a class="pill pill--ghost" href="/journal/">Learn more<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a></div>
               </div>
               <figure class="treat-card__media treat-card__media--placeholder"><span>[Thyroid image]</span></figure>
             </article>
@@ -313,7 +320,7 @@
                 <p class="treat-card__desc">Treating ulcers and foot infections early, to heal the wound and protect the limb.</p>
                 <ul class="dots"><li>Early wound care</li><li>Infection control</li><li>Focus on protecting the limb</li></ul>
                 <p class="treat-card__conds"><strong>Conditions:</strong> Diabetic ulcers · Foot infections · Chronic wounds</p>
-                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a><a class="pill pill--ghost" href="/journal/">Learn more<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a></div>
               </div>
               <figure class="treat-card__media"><picture><source type="image/webp" srcset="/images/treatments/diabetic-foot.webp"><img src="/images/treatments/diabetic-foot.jpg" width="640" height="640" alt="Close-up of a foot" loading="lazy"></picture></figure>
             </article>
@@ -324,7 +331,7 @@
                 <p class="treat-card__desc">Laser and surgical options for painful, swollen or visible varicose veins.</p>
                 <ul class="dots"><li>Laser options</li><li>Minimal downtime</li><li>Relief from aching and swelling</li></ul>
                 <p class="treat-card__conds"><strong>Conditions:</strong> Varicose veins · Venous leg ulcers</p>
-                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a><a class="pill pill--ghost" href="/journal/">Learn more<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <div class="treat-card__actions"><a class="pill pill--ink" href="#book">Book a consultation</a></div>
               </div>
               <figure class="treat-card__media"><picture><source type="image/webp" srcset="/images/treatments/varicose.webp"><img src="/images/treatments/varicose.jpg" width="640" height="640" alt="A woman holding her knee and lower leg" loading="lazy"></picture></figure>
             </article>
@@ -357,7 +364,62 @@
             <div><dd>150K+</dd><dt>Satisfied patients</dt></div>
           </dl>
           <blockquote class="meet__quote" data-reveal>“Healing begins the moment fear is replaced by understanding.”</blockquote>
+          <a class="text-link text-link--arrow meet__research" href="#research" data-reveal>Read her 6 published research papers<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
+      </div>
+    </section>
+
+    <!-- PUBLISHED RESEARCH -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="research-title" data-split-words>Published research.</h2>
+          <p class="lede" data-reveal>Clinical studies Dr. Akshaya has co-authored with her surgical team, on the conditions she treats every week.</p>
+        </div>
+        <ol class="pubs">
+            <li class="pub" id="pub-fnac" data-reveal>
+              <p class="pub__meta"><span class="pub__tag">Breast</span><span>May 2026</span></p>
+              <h3 class="pub__title">Diagnostic Performance of Fine-Needle Aspiration Cytology Combined with Patient Age in Differentiating Common Benign Breast Lesions: A Retrospective Analysis</h3>
+              <p class="pub__authors">V. Siva Ram Varma, <strong>P. Akshaya Poorani</strong>, Senthil Kumar, Dinesh Kumar</p>
+              <p class="pub__journal"><em>International Journal of Drug Delivery Technology</em> · 2026; 16 (36s)</p>
+              <a class="pub__link" href="https://doi.org/10.25258/ijddt.16.36s.53" target="_blank" rel="noopener">Read the paper<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </li>
+            <li class="pub" id="pub-peritoneal" data-reveal>
+              <p class="pub__meta"><span class="pub__tag">Hernia</span><span>May 2026</span></p>
+              <h3 class="pub__title">Comparison of Peritoneal Closure Techniques Using Tackers and Sutures in Laparoscopic Inguinal Hernia Repair: A Retrospective Study</h3>
+              <p class="pub__authors">V. Jayasuriya, <strong>P. Akshaya Poorani</strong>, Senthil Kumar, Dinesh Kumar</p>
+              <p class="pub__journal"><em>International Journal of Drug Delivery Technology</em> · 2026; 16 (28s)</p>
+              <a class="pub__link" href="https://doi.org/10.25258/ijddt.16.28s.20" target="_blank" rel="noopener">Read the paper<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </li>
+            <li class="pub" id="pub-etep" data-reveal>
+              <p class="pub__meta"><span class="pub__tag">Hernia</span><span>April 2026</span></p>
+              <h3 class="pub__title">Early Institutional Outcomes of Extended Totally Extraperitoneal (eTEP) Repair for Ventral Hernias: A Retrospective Single-Center Cohort Study</h3>
+              <p class="pub__authors">V. Siva Ram Varma, Senthil Kumar, Dinesh Kumar, <strong>P. Akshaya Poorani</strong></p>
+              <p class="pub__journal"><em>International Journal of Drug Delivery Technology</em> · 2026; 16 (18s)</p>
+              <a class="pub__link" href="https://doi.org/10.25258/ijddt.16.18s.71" target="_blank" rel="noopener">Read the paper<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </li>
+            <li class="pub" id="pub-bile-reflux" data-reveal>
+              <p class="pub__meta"><span class="pub__tag">Gastritis</span><span>April 2026</span></p>
+              <h3 class="pub__title">Prevalence of Primary Bile Reflux Gastritis in Patients with Chronic Gastritis at a Tertiary Care Centre: A Single Centre Retrospective Cross-Sectional Study</h3>
+              <p class="pub__authors">K. R. Harish Prasaad, Senthil Kumar, Dinesh Kumar, <strong>P. Akshaya Poorani</strong></p>
+              <p class="pub__journal"><em>International Journal of Drug Delivery Technology</em> · 2026; 16 (14s)</p>
+              <a class="pub__link" href="https://doi.org/10.25258/ijddt.16.14s.56" target="_blank" rel="noopener">Read the paper<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </li>
+            <li class="pub" id="pub-haemorrhoidectomy" data-reveal>
+              <p class="pub__meta"><span class="pub__tag">Piles</span><span>2025</span></p>
+              <h3 class="pub__title">Surgical Outcomes in Patients Undergoing Conventional Diathermy Haemorrhoidectomy Versus LigaSure Haemorrhoidectomy: A Comparative Study</h3>
+              <p class="pub__authors"><strong>P. Akshaya Poorani</strong></p>
+              <p class="pub__journal">2025 · [Journal details to be confirmed]</p>
+              <span class="pub__link pub__link--muted">Link to follow</span>
+            </li>
+            <li class="pub" id="pub-tnbc" data-reveal>
+              <p class="pub__meta"><span class="pub__tag">Breast</span><span>March 2025</span></p>
+              <h3 class="pub__title">Epidemiology of Triple Negative Breast Cancer among Cancer Breast Patients and Their Relation to Molecular and Histological Subtypes of Cancer Breast in a Tertiary Care Centre</h3>
+              <p class="pub__authors">Leo J. Manavalan, Senthil Kumar K., Dinesh Kumar T., <strong>P. Akshaya Poorani</strong></p>
+              <p class="pub__journal"><em>Journal of Neonatal Surgery</em> · 2025; 14 (3): 230–235</p>
+              <a class="pub__link" href="https://doi.org/10.52783/jns.v14.2339" target="_blank" rel="noopener">Read the paper<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </li>
+        </ol>
       </div>
     </section>
 
@@ -423,8 +485,8 @@
       </div>
     </section>
 
-    <!-- JOURNAL -->
-    <section class="section section--tight" id="journal" aria-labelledby="journal-title">
+    <!-- JOURNAL: hidden until real articles exist; remove `hidden` to switch it back on -->
+    <section class="section section--tight" id="journal" aria-labelledby="journal-title" hidden>
       <div class="wrap">
         <div class="section-head">
           <h2 class="h2" id="journal-title" data-split-words>From the journal.</h2>
@@ -511,7 +573,7 @@
         <p class="site-footer__role">Female General &amp; Laparoscopic Surgeon · TNMC [Reg. No.]</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
-        <a href="#treatments">Treatments</a><a href="#about">About</a><a href="#journal">Journal</a><a href="#faq">FAQ</a><a href="#book">Contact</a>
+        <a href="#treatments">Treatments</a><a href="#about">About</a><a href="#research">Research</a><a href="#faq">FAQ</a><a href="#book">Contact</a>
       </nav>
       <div class="site-footer__contact">
         <a href="tel:+910000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Call <span class="num">[+91 XXXXX XXXXX]</span></a>
