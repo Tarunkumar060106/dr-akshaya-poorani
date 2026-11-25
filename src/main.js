@@ -102,8 +102,25 @@ document.querySelectorAll('[data-treat-link]').forEach((a) => {
   a.addEventListener('click', () => selectTab(a.dataset.treatLink));
 });
 
-/* ---------- Patient voices: a swipeable row; arrows step one card at a time ---------- */
+/* ---------- Patient voices ----------
+   Default: an endless strip drifting left to right (paused on hover/focus).
+   Reduced motion: a still, swipeable row with arrow buttons. */
 const voicesRow = document.querySelector('[data-voices-row]');
+if (!reduceMotion) {
+  // Two identical sets side by side; sliding from -50% to 0 loops seamlessly.
+  [...voicesRow.children].forEach((card) => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    voicesRow.append(clone);
+  });
+  voicesRow.closest('.voices').classList.add('is-marquee');
+  const setMarqueeSpeed = () => {
+    const pxPerSecond = 40;
+    voicesRow.style.setProperty('--marquee-duration', `${(voicesRow.scrollWidth / 2) / pxPerSecond}s`);
+  };
+  setMarqueeSpeed();
+  window.addEventListener('resize', setMarqueeSpeed);
+}
 const prevBtn = document.querySelector('[data-voices-prev]');
 const nextBtn = document.querySelector('[data-voices-next]');
 function stepVoices(dir) {

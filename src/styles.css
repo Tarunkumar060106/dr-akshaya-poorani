@@ -390,6 +390,20 @@ main { overflow-x: clip; }
 .voice-card blockquote::before { content: "“"; display: block; font-family: var(--font-serif); font-size: 2.5rem; line-height: .6; color: var(--blush); margin-bottom: 10px; }
 .no-js .voices__controls { display: none; }
 
+/* Endless strip, drifting left to right. Cards use margin instead of gap so -50% lands exactly on the copy. */
+.voices.is-marquee .voices__controls { display: none; }
+.voices.is-marquee .voices__row {
+  width: max-content; gap: 0; overflow: visible; scroll-snap-type: none; padding-inline: 0;
+  animation: voices-marquee var(--marquee-duration, 60s) linear infinite;
+}
+.voices.is-marquee .voice-card { margin-right: 20px; scroll-snap-align: none; }
+.voices.is-marquee .voices__row:hover,
+.voices.is-marquee .voices__row:focus-within { animation-play-state: paused; }
+@keyframes voices-marquee {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
 /* ---------- FAQ ---------- */
 .faq__intro .lede { max-width: 40ch; }
 .accordion { border-top: 1px solid var(--line); }
