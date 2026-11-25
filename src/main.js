@@ -102,23 +102,25 @@ document.querySelectorAll('[data-treat-link]').forEach((a) => {
   a.addEventListener('click', () => selectTab(a.dataset.treatLink));
 });
 
-/* ---------- Reviews carousel ---------- */
-const voices = [...document.querySelectorAll('[data-voice]')];
-const voiceCount = document.querySelector('[data-voice-count]');
-let voiceIdx = 0;
-voices.forEach((v, i) => { v.hidden = i !== 0; });
-function showVoice(dir) {
-  const prev = voices[voiceIdx];
-  voiceIdx = (voiceIdx + dir + voices.length) % voices.length;
-  const next = voices[voiceIdx];
-  voiceCount.textContent = `${voiceIdx + 1} / ${voices.length}`;
-  if (reduceMotion) { prev.hidden = true; next.hidden = false; return; }
-  gsap.to(prev, { autoAlpha: 0, x: -40 * dir, duration: 0.45, ease: 'power2.in', onComplete: () => { prev.hidden = true; gsap.set(prev, { clearProps: 'all' }); } });
-  next.hidden = false;
-  gsap.fromTo(next, { autoAlpha: 0, x: 40 * dir }, { autoAlpha: 1, x: 0, duration: 0.9, ease: EASE, delay: 0.25 });
+/* ---------- Patient voices: a swipeable row; arrows step one card at a time ---------- */
+const voicesRow = document.querySelector('[data-voices-row]');
+const prevBtn = document.querySelector('[data-voices-prev]');
+const nextBtn = document.querySelector('[data-voices-next]');
+function stepVoices(dir) {
+  const card = voicesRow.querySelector('.voice-card');
+  const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(voicesRow).columnGap || 0);
+  voicesRow.scrollBy({ left: dir * step, behavior: reduceMotion ? 'auto' : 'smooth' });
 }
-document.querySelector('[data-voice-prev]').addEventListener('click', () => showVoice(-1));
-document.querySelector('[data-voice-next]').addEventListener('click', () => showVoice(1));
+function syncVoiceButtons() {
+  const max = voicesRow.scrollWidth - voicesRow.clientWidth - 2;
+  prevBtn.disabled = voicesRow.scrollLeft <= 2;
+  nextBtn.disabled = voicesRow.scrollLeft >= max;
+}
+prevBtn.addEventListener('click', () => stepVoices(-1));
+nextBtn.addEventListener('click', () => stepVoices(1));
+voicesRow.addEventListener('scroll', syncVoiceButtons, { passive: true });
+window.addEventListener('resize', syncVoiceButtons);
+syncVoiceButtons();
 
 /* ---------- FAQ: animated <details> ---------- */
 document.querySelectorAll('[data-accordion] > details').forEach((details) => {

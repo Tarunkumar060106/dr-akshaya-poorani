@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const SITE = 'https://dr-akshaya-poorani.vercel.app';
-const { text: dict, whatsapp } = JSON.parse(readFileSync('i18n/ta.json', 'utf8'));
+const { text: dict, whatsapp = {} } = JSON.parse(readFileSync('i18n/ta.json', 'utf8'));
 let html = readFileSync('index.html', 'utf8');
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
