@@ -1,6 +1,6 @@
 # Image credits
 
-Portraits of Dr. Akshaya Poorani (`public/images/portrait-*`, `og-image.jpg`) were supplied by the client. `portrait-cutout` is the same white-coat photo with the background removed locally using rembg.
+Portraits of Dr. Akshaya Poorani (`public/images/portrait-*`, `og-image.jpg`) and surgical / procedure treatment images (`public/images/treatments/group-*`, `endoscopy`, `gallbladder`, `laparoscopic`, `hernia`, `proctology`) were supplied by the client. `portrait-cutout` is the same white-coat photo with the background removed locally using rembg.
 
 Treatment and journal photos are from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required). Sources:
 

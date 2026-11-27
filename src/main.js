@@ -324,7 +324,7 @@ if (reduceMotion) {
 
   // Scroll velocity gives images a faint, physical lag.
   if (lenis) {
-    const skewables = gsap.utils.toArray('.post__image, .hospital');
+    const skewables = gsap.utils.toArray('.post__image');
     const skewTo = skewables.map((el) => gsap.quickTo(el, 'skewY', { duration: 0.6, ease: 'power3.out' }));
     lenis.on('scroll', ({ velocity }) => {
       const skew = gsap.utils.clamp(-2.5, 2.5, velocity * -0.12);
