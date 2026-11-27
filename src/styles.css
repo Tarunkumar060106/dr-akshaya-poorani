@@ -472,6 +472,8 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .site-footer__base { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-block: 16px 24px; border-top: 1px solid rgba(238, 241, 236, .12); color: var(--on-dark-2); font-size: .8125rem; }
 .site-footer__base a { color: var(--on-dark-2); }
 .site-footer__credit { width: 100%; text-align: right; color: var(--on-dark-2); }
+.site-footer__credit a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
+.site-footer__credit a:hover, .site-footer__credit a:focus-visible { color: var(--on-dark); text-decoration-color: currentColor; }
 @media (max-width: 900px) {
   .site-footer__credit { text-align: left; }
 }
