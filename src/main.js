@@ -89,17 +89,51 @@ function selectTab(id, { reveal = false } = {}) {
   gsap.to(prev, { autoAlpha: 0, duration: 0.35, ease: 'power2.out', onComplete: () => { prev.hidden = true; gsap.set(prev, { clearProps: 'all' }); } });
   next.hidden = false;
   const media = next.querySelector('.treat-card__media');
-  const img = media.querySelector('img');
   const tl = gsap.timeline({ defaults: { ease: EASE } });
   tl.fromTo(next, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 })
     .fromTo(media, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1.1, ease: 'expo.inOut' }, 0)
     .fromTo(next.querySelectorAll('.treat-card__body > *'), { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.05 }, 0.1);
-  if (img) tl.fromTo(img, { scale: 1.2 }, { scale: 1, duration: 1.6 }, 0);
 }
 
 tabs.forEach((t) => t.addEventListener('click', () => selectTab(t.dataset.tab, { reveal: true })));
 document.querySelectorAll('[data-treat-link]').forEach((a) => {
   a.addEventListener('click', () => selectTab(a.dataset.treatLink));
+});
+
+/* ---------- Mobile card navigation ---------- */
+document.querySelectorAll('.inclusive__grid, .pubs').forEach((row) => {
+  const cards = [...row.children];
+  const controls = document.createElement('div');
+  controls.className = 'swipe-controls';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-labelledby', row.closest('section').getAttribute('aria-labelledby'));
+  const buttons = cards.map((card, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', root.lang === 'ta'
+      ? `${cards.length} அட்டைகளில் ${index + 1} ஆம் அட்டையைக் காட்டு`
+      : `Show card ${index + 1} of ${cards.length}`);
+    button.setAttribute('aria-pressed', String(index === 0));
+    button.addEventListener('click', () => {
+      const padding = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+      row.scrollTo({
+        left: row.scrollLeft + card.getBoundingClientRect().left - row.getBoundingClientRect().left - padding,
+        behavior: reduceMotion ? 'instant' : 'smooth',
+      });
+    });
+    controls.append(button);
+    return button;
+  });
+  const sync = () => {
+    const left = row.getBoundingClientRect().left + (parseFloat(getComputedStyle(row).paddingLeft) || 0);
+    const distances = cards.map((card) => Math.abs(card.getBoundingClientRect().left - left));
+    const active = distances.indexOf(Math.min(...distances));
+    buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === active)));
+  };
+  row.classList.add('has-swipe-controls');
+  row.after(controls);
+  row.addEventListener('scroll', sync, { passive: true });
+  new ResizeObserver(sync).observe(row);
 });
 
 /* ---------- Patient voices ----------
@@ -225,44 +259,38 @@ if (reduceMotion) {
   const heroWords = splitWords(heroTitle);
   const stats = document.querySelectorAll('.stat');
 
-  gsap.set(heroWords, { yPercent: 115 });
-  gsap.set('[data-hero-rise]', { y: 24, autoAlpha: 0 });
-  gsap.set('[data-hero-backdrop]', { clipPath: 'inset(0 0 0 100%)' });
-  gsap.set('[data-hero-portrait]', { yPercent: 16, autoAlpha: 0 });
-  gsap.set('[data-hero-card]', { x: -30, autoAlpha: 0 });
-  gsap.set(stats, { y: 30, autoAlpha: 0 });
+  gsap.set(heroWords, { yPercent: 100, autoAlpha: 0 });
+  gsap.set('.hero__accent', { '--underline-hidden': '100%' });
+  gsap.set('[data-hero-rise]', { y: 14, autoAlpha: 0 });
+  gsap.set('[data-hero-backdrop]', { autoAlpha: 0, y: 16 });
+  gsap.set('[data-hero-card]', { y: 14, autoAlpha: 0 });
+  gsap.set(stats, { y: 18, autoAlpha: 0 });
 
   // Scrolling waits for the curtain only on the first visit; repeat visits stay scrollable.
   const holdScroll = firstVisit && curtain;
   const intro = gsap.timeline({
-    defaults: { ease: EASE }, paused: true,
+    defaults: { ease: 'power3.out' }, paused: true,
     onStart: () => holdScroll && lenis?.stop(),
     onComplete: () => holdScroll && lenis?.start(),
   });
   if (firstVisit && curtain) {
     curtain.style.animation = 'none';
     intro
-      .fromTo('.curtain__name', { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.9 })
-      .fromTo('.curtain__line', { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power3.inOut' }, 0.15)
-      .to(curtain, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut', onComplete: () => curtain.remove() }, '+=0.15');
+      .fromTo('.curtain__name', { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7 })
+      .fromTo('.curtain__line', { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: 'power3.inOut' }, 0.1)
+      .to(curtain, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut', onComplete: () => curtain.remove() }, '+=0.1');
   } else {
     curtain?.remove();
   }
   intro
-    .to('[data-hero-backdrop]', { clipPath: 'inset(0 0 0 0%)', duration: 1.7, ease: 'expo.inOut' }, firstVisit ? '-=0.75' : 0)
-    .from('[data-hero-backdrop] img', { scale: 1.3, duration: 2.4 }, '<')
-    .to('[data-hero-portrait]', { yPercent: 0, autoAlpha: 1, duration: 1.6 }, '<0.35')
-    .to(heroWords, { yPercent: 0, duration: 1.3, stagger: 0.045 }, '<0.05')
-    .to('[data-hero-rise]', { y: 0, autoAlpha: 1, duration: 1, stagger: 0.07 }, '<0.45')
-    .to('[data-hero-card]', { x: 0, autoAlpha: 1, duration: 1.1 }, '<0.15')
-    .to(stats, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.08, onStart: runCounters }, '<0.1');
+    .to('[data-hero-backdrop]', { autoAlpha: 1, y: 0, duration: 0.95 }, firstVisit ? '-=0.5' : 0)
+    .to(heroWords, { yPercent: 0, autoAlpha: 1, duration: 0.85, stagger: 0.035 }, '<0.05')
+    .addLabel('hero-text', '<')
+    .to('[data-hero-rise]', { y: 0, autoAlpha: 1, duration: 0.75, stagger: 0.06 }, '<0.22')
+    .to('[data-hero-card]', { y: 0, autoAlpha: 1, duration: 0.75 }, '<0.12')
+    .to(stats, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.05, onStart: runCounters }, '<0.1')
+    .to('.hero__accent', { '--underline-hidden': '0%', duration: 0.9, ease: 'power2.inOut' }, 'hero-text+=0.65');
   intro.play();
-
-  // Hero depth on scroll: plants drift slower than the page, and the portrait sinks a little so
-  // its cropped waistline tucks behind the stats strip (lifting it would expose the cut).
-  gsap.to('[data-hero-backdrop] img', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('[data-hero-portrait]', { y: 50, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__copy', { y: -40, autoAlpha: 0.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // Section headlines rise word by word.
   document.querySelectorAll('[data-split-words]:not([data-hero-title])').forEach((h) => {
@@ -321,16 +349,6 @@ if (reduceMotion) {
       scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
     });
   });
-
-  // Scroll velocity gives images a faint, physical lag.
-  if (lenis) {
-    const skewables = gsap.utils.toArray('.post__image');
-    const skewTo = skewables.map((el) => gsap.quickTo(el, 'skewY', { duration: 0.6, ease: 'power3.out' }));
-    lenis.on('scroll', ({ velocity }) => {
-      const skew = gsap.utils.clamp(-2.5, 2.5, velocity * -0.12);
-      skewTo.forEach((fn) => fn(skew));
-    });
-  }
 
   // Magnetic primary buttons on precise pointers.
   if (finePointer) {
